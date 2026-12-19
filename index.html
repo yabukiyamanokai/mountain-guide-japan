@@ -24,4 +24,5 @@ const photos=['16133.jpg','15612.jpg','15610.jpg','15543.jpg','15516.jpg','15305
 document.getElementById('galleryGrid').innerHTML=photos.map((p,i)=>`<div class="tile"><img loading="lazy" src="photos/${p}" alt="Guide's own mountain photograph ${i+1}"></div>`).join('');
 let english=false;document.getElementById('lang').addEventListener('click',()=>{english=!english;document.documentElement.lang=english?'en':'ja';document.querySelectorAll('[data-ja]').forEach(el=>{const t=el.dataset[english?'en':'ja'];if(t!==undefined)el.innerHTML=t.replace(/\\n/g,'<br>')});document.getElementById('lang').textContent=english?'日本語':'ENGLISH'});
 </script>
+<script>document.querySelectorAll('img[src^="photos/"]').forEach(i=>i.src=i.getAttribute('src').slice(7));const s=document.createElement('style');s.textContent=".hero:before{background-image:linear-gradient(90deg,#07110bd9 0%,#07110b66 48%,#07110b05 100%),linear-gradient(0deg,#07110bd9 0%,transparent 65%),url('15612.jpg')}";document.head.append(s);</script>
 </body></html>
